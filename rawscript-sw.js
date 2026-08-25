@@ -246,7 +246,7 @@ function fnv1aBytes(input) {
 }
 
 // src/version.ts
-var RAWSCRIPT_VERSION = "0.3.0";
+var RAWSCRIPT_VERSION = "0.3.1";
 var SW_PROTOCOL_VERSION = 1;
 
 // src/diagnostics.ts

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-08-26
+
+### Fixed
+- `rawscript --version` reported `0.2.0` in 0.3.0. The CLI carried a
+  hardcoded version literal in `packages/cli/src/index.ts`; it is now injected
+  at build time from `packages/cli/package.json` via an esbuild `define`, so it
+  cannot drift from the published version again.
+- 0.3.0 published without provenance attestations (`dist.attestations` was
+  `null`) despite the workflow passing `--provenance`: pnpm 9.0.0 accepts the
+  flag but does not forward it. `publish.yml` now also sets
+  `NPM_CONFIG_PROVENANCE=true`, which npm reads from the environment directly.
+- `scripts/check-versions.mjs` now also checks the built `dist/cli.mjs`, the
+  location that produced the 0.2.0 mismatch. Five places are verified.
+
 ## [0.3.0] - 2026-08-26
 
 ### Security Hardening (Phase D — Roadmap Items 24–32)

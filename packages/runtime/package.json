@@ -1,6 +1,6 @@
 {
   "name": "@rawscript/runtime",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "TypeScript in the browser. Zero install. Zero config. Zero dependencies.",
   "license": "MIT",
   "type": "module",

@@ -22,10 +22,13 @@ import { runTypecheck } from './typecheck.js'
 import { generateDeps } from './deps.js'
 import { vendor, ESBUILD_WASM_VERSION } from './vendor.js'
 
+/** Injected by build.mjs from packages/cli/package.json (esbuild define). */
+declare const __CLI_VERSION__: string
+
 program
   .name('rawscript')
   .description('TypeScript in the browser. Zero install. Zero config.')
-  .version('0.2.0')
+  .version(__CLI_VERSION__)
 
 program
   .command('build')

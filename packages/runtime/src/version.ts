@@ -7,5 +7,5 @@
  * A mismatch triggers a full cache reset + reload instead of undefined
  * behavior.
  */
-export const RAWSCRIPT_VERSION = '0.3.0'
+export const RAWSCRIPT_VERSION = '0.3.1'
 export const SW_PROTOCOL_VERSION = 1

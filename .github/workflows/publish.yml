@@ -46,3 +46,8 @@ jobs:
         run: pnpm -r publish --provenance --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # 0.3.0 published with dist.attestations = null: pnpm 9.0.0 accepts
+          # --provenance but does not forward it (it is absent from
+          # `pnpm publish --help`). npm reads config from the environment, so
+          # this reaches npm regardless of what pnpm does with the flag.
+          NPM_CONFIG_PROVENANCE: true
