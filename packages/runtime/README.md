@@ -1,9 +1,9 @@
-# rawscript
+# @rawscript/runtime
 
 **TypeScript in the browser. No build step. No terminal.**
 
 ```html
-<script src="https://unpkg.com/rawscript"></script>
+<script src="https://unpkg.com/@rawscript/runtime"></script>
 <script type="module" src="./main.ts"></script>
 ```
 
@@ -37,11 +37,11 @@ Pin a version with `import React from 'react@18.3.1'`.
 For production, build a static bundle with no rawscript in it:
 
 ```sh
-npm i -D rawscript-cli
+npm i -D @rawscript/cli
 npx rawscript build
 ```
 
-See [`rawscript-cli`](https://www.npmjs.com/package/rawscript-cli).
+See [`@rawscript/cli`](https://www.npmjs.com/package/@rawscript/cli).
 
 ## Zero dependencies
 

@@ -50,7 +50,7 @@ Requirements: ES modules, import maps, module-type Service Workers,
 
 ```sh
 pnpm build
-pnpm --filter rawscript-cli build
+pnpm --filter @rawscript/cli build
 npx playwright install --with-deps chromium firefox webkit
 pnpm test:e2e
 ```

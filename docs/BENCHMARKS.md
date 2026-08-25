@@ -54,7 +54,7 @@ CLI production build (fixture): **350 ms**, 0.8 KB output (2 files).
 
 ```sh
 pnpm build
-pnpm --filter rawscript-cli build
+pnpm --filter @rawscript/cli build
 pnpm bench          # writes benchmarks/results/baseline-<timestamp>.md
 ```
 

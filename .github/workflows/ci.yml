@@ -64,7 +64,7 @@ jobs:
           version: 9
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm --filter rawscript-cli build
+      - run: pnpm --filter @rawscript/cli build
       - run: npx playwright install --with-deps chromium firefox
       - run: npx playwright test --project=${{ matrix.browser }}
 
@@ -78,7 +78,7 @@ jobs:
           version: 9
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm --filter rawscript-cli build
+      - run: pnpm --filter @rawscript/cli build
       - run: npx playwright install --with-deps webkit
       - run: npx playwright test --project=webkit --workers=1
 
@@ -92,6 +92,6 @@ jobs:
           version: 9
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm --filter rawscript-cli build
+      - run: pnpm --filter @rawscript/cli build
       - run: npx playwright install --with-deps chromium
       - run: pnpm bench

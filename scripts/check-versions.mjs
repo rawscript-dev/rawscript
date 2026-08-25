@@ -3,8 +3,8 @@
  *
  * Four places must agree, and one of them is easy to forget:
  *   package.json                      (monorepo root, private)
- *   packages/runtime/package.json     (published as "rawscript")
- *   packages/cli/package.json         (published as "rawscript-cli")
+ *   packages/runtime/package.json     (published as "@rawscript/runtime")
+ *   packages/cli/package.json         (published as "@rawscript/cli")
  *   packages/runtime/src/version.ts   RAWSCRIPT_VERSION — baked into both
  *                                     bundles and compared in the page<->SW
  *                                     handshake. A stale value here makes the

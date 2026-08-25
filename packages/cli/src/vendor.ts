@@ -4,7 +4,7 @@
  *
  *   rawscript vendor --dir rawscript
  *
- * Copies rawscript.js + rawscript-sw.js from the installed `rawscript` package
+ * Copies rawscript.js + rawscript-sw.js from the installed `@rawscript/runtime`
  * and downloads the esbuild-wasm compiler (ESM shim + WASM binary) so the app
  * never needs unpkg or esm.sh at runtime. The printed config snippet wires
  * `window.rawscriptConfig` to the vendored files.
@@ -44,7 +44,7 @@ export async function vendor(dir: string): Promise<VendorResult> {
   const outDir = path.resolve(dir)
   fs.mkdirSync(outDir, { recursive: true })
 
-  const pkgPath = require.resolve('rawscript/package.json')
+  const pkgPath = require.resolve('@rawscript/runtime/package.json')
   const runtimeDist = path.join(path.dirname(pkgPath), 'dist')
 
   const files: string[] = []

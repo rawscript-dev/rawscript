@@ -9,10 +9,10 @@ Node API (not WASM). This guide walks through the production workflow.
 The CLI is a separate package. Install it once:
 
 ```sh
-npm i -D rawscript-cli
+npm i -D @rawscript/cli
 ```
 
-That installs a `rawscript` command (use `npx rawscript-cli build` for a
+That installs a `rawscript` command (use `npx @rawscript/cli build` for a
 one-off run without installing).
 
 ```sh
@@ -98,7 +98,7 @@ offline-capable from the very first load.
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
-pnpm --filter rawscript-cli build
+pnpm --filter @rawscript/cli build
 pnpm typecheck
 pnpm test:unit
 npx playwright test --project=chromium --project=firefox

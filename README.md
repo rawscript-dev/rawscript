@@ -1,14 +1,14 @@
 # Rawscript
 
-[![npm](https://img.shields.io/npm/v/rawscript?color=000&labelColor=000)](https://www.npmjs.com/package/rawscript)
-[![npm bundle size](https://img.shields.io/bundlephobia/minzip/rawscript?color=000&labelColor=000&label=runtime)](https://bundlephobia.com/package/rawscript)
+[![npm](https://img.shields.io/npm/v/@rawscript/runtime?color=000&labelColor=000)](https://www.npmjs.com/package/@rawscript/runtime)
+[![npm bundle size](https://img.shields.io/bundlephobia/minzip/@rawscript/runtime?color=000&labelColor=000&label=runtime)](https://bundlephobia.com/package/@rawscript/runtime)
 [![license](https://img.shields.io/github/license/rawscriptdev/rawscript?color=000&labelColor=000)](./LICENSE)
 [![dependencies](https://img.shields.io/badge/dependencies-0-000?labelColor=000)](./packages/runtime/package.json)
 
 TypeScript in the browser. No build step. No terminal.
 
 ```html
-<script src="https://unpkg.com/rawscript"></script>
+<script src="https://unpkg.com/@rawscript/runtime"></script>
 <script type="module" src="./main.ts"></script>
 ```
 
@@ -96,11 +96,11 @@ See [`examples/`](./examples) for working demos of each framework, plus an [offl
 The browser runtime is a development tool. For production, use the CLI to produce a minified bundle with no rawscript runtime:
 
 ```sh
-npm i -D rawscript-cli
+npm i -D @rawscript/cli
 npx rawscript build
 ```
 
-The CLI ships as [`rawscript-cli`](https://www.npmjs.com/package/rawscript-cli) and installs a `rawscript` command. Every `rawscript ...` invocation below assumes it is installed; for a one-off run without installing, use `npx rawscript-cli build`.
+The CLI ships as [`@rawscript/cli`](https://www.npmjs.com/package/@rawscript/cli) and installs a `rawscript` command. Every `rawscript ...` invocation below assumes it is installed; for a one-off run without installing, use `npx @rawscript/cli build`.
 
 Reads `index.html`, finds all `<script type="module" src="*.ts">` entries, bundles them with esbuild (Node API, not WASM), and writes to `dist/`. The output contains no reference to rawscript and no in-browser transpilation — but npm dependencies are still resolved through the esm.sh importmap, so production output requires network access to esm.sh.
 
@@ -190,7 +190,7 @@ rawscript/
 The SW must be served from your origin. When loading rawscript from unpkg, add `data-sw-inline`:
 
 ```html
-<script src="https://unpkg.com/rawscript" data-sw-inline></script>
+<script src="https://unpkg.com/@rawscript/runtime" data-sw-inline></script>
 ```
 
 This fetches `rawscript-sw.js` and registers it as a Blob URL, bypassing the cross-origin restriction. Slightly slower to register on first load, but functionally identical.
@@ -422,7 +422,7 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-The `publish.yml` workflow runs typecheck, build, and the full test suite, then publishes `rawscript` (runtime) followed by `rawscript-cli` to npm with provenance. Keep the version in sync across `package.json`, `packages/runtime/package.json`, and `packages/cli/package.json`.
+The `publish.yml` workflow builds both packages, verifies version sync, then publishes `@rawscript/runtime` followed by `@rawscript/cli` to npm with provenance. `pnpm check-versions` enforces that `package.json`, both package manifests, and `packages/runtime/src/version.ts` all agree — CI runs it on every push.
 
 ---
 

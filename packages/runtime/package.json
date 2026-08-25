@@ -1,5 +1,5 @@
 {
-  "name": "rawscript",
+  "name": "@rawscript/runtime",
   "version": "0.3.0",
   "description": "TypeScript in the browser. Zero install. Zero config. Zero dependencies.",
   "license": "MIT",
@@ -9,6 +9,9 @@
   "jsdelivr": "dist/rawscript.js",
   "files": ["dist/"],
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "typescript",
     "browser",

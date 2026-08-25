@@ -1,23 +1,23 @@
-# rawscript-cli
+# @rawscript/cli
 
-Production builds for [rawscript](https://www.npmjs.com/package/rawscript)
+Production builds for [@rawscript/runtime](https://www.npmjs.com/package/@rawscript/runtime)
 projects — bundle in-browser TypeScript apps into static output with no
 rawscript runtime in it.
 
 ## Install
 
 ```sh
-npm i -D rawscript-cli
+npm i -D @rawscript/cli
 ```
 
-The installed command is `rawscript` (not `rawscript-cli`):
+The installed command is `rawscript` (not `@rawscript/cli`):
 
 ```sh
 npx rawscript build
 ```
 
 For a one-off run without installing, use the package name:
-`npx rawscript-cli build`.
+`npx @rawscript/cli build`.
 
 ## Commands
 
