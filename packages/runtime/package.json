@@ -1,6 +1,6 @@
 {
   "name": "rawscript",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "TypeScript in the browser. Zero install. Zero config. Zero dependencies.",
   "license": "MIT",
   "type": "module",
@@ -22,7 +22,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rawscript-dev/rawscript.git"
+    "url": "git+https://github.com/rawscriptdev/rawscript.git",
+    "directory": "packages/runtime"
+  },
+  "homepage": "https://github.com/rawscriptdev/rawscript#readme",
+  "bugs": {
+    "url": "https://github.com/rawscriptdev/rawscript/issues"
   },
   "engines": {
     "node": ">=18"

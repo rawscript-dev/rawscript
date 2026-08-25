@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/rawscript?color=000&labelColor=000)](https://www.npmjs.com/package/rawscript)
 [![npm bundle size](https://img.shields.io/bundlephobia/minzip/rawscript?color=000&labelColor=000&label=runtime)](https://bundlephobia.com/package/rawscript)
-[![license](https://img.shields.io/github/license/rawscript-dev/rawscript?color=000&labelColor=000)](./LICENSE)
+[![license](https://img.shields.io/github/license/rawscriptdev/rawscript?color=000&labelColor=000)](./LICENSE)
 [![dependencies](https://img.shields.io/badge/dependencies-0-000?labelColor=000)](./packages/runtime/package.json)
 
 TypeScript in the browser. No build step. No terminal.
@@ -96,8 +96,11 @@ See [`examples/`](./examples) for working demos of each framework, plus an [offl
 The browser runtime is a development tool. For production, use the CLI to produce a minified bundle with no rawscript runtime:
 
 ```sh
+npm i -D rawscript-cli
 npx rawscript build
 ```
+
+The CLI ships as [`rawscript-cli`](https://www.npmjs.com/package/rawscript-cli) and installs a `rawscript` command. Every `rawscript ...` invocation below assumes it is installed; for a one-off run without installing, use `npx rawscript-cli build`.
 
 Reads `index.html`, finds all `<script type="module" src="*.ts">` entries, bundles them with esbuild (Node API, not WASM), and writes to `dist/`. The output contains no reference to rawscript and no in-browser transpilation — but npm dependencies are still resolved through the esm.sh importmap, so production output requires network access to esm.sh.
 
@@ -362,7 +365,7 @@ rawscript is the right tool in specific contexts. It is not a replacement for a 
 ## Development
 
 ```sh
-git clone https://github.com/rawscript-dev/rawscript
+git clone https://github.com/rawscriptdev/rawscript
 cd rawscript
 pnpm install
 pnpm build        # builds packages/runtime/dist/

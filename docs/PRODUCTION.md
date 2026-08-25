@@ -6,6 +6,15 @@ Node API (not WASM). This guide walks through the production workflow.
 
 ## 1. Build
 
+The CLI is a separate package. Install it once:
+
+```sh
+npm i -D rawscript-cli
+```
+
+That installs a `rawscript` command (use `npx rawscript-cli build` for a
+one-off run without installing).
+
 ```sh
 npx rawscript build
 ```

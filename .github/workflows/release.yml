@@ -24,13 +24,10 @@ jobs:
           version: 9
       - run: pnpm install --frozen-lockfile
 
+      # Checks all four places, not just the root: both published packages and
+      # packages/runtime/src/version.ts (RAWSCRIPT_VERSION) must agree too.
       - name: Verify version sync
-        run: |
-          PKG_VERSION=$(node -e "console.log(require('./package.json').version)")
-          if [ "$PKG_VERSION" != "${{ github.event.inputs.version }}" ]; then
-            echo "package.json version ($PKG_VERSION) does not match input (${{ github.event.inputs.version }})"
-            exit 1
-          fi
+        run: node scripts/check-versions.mjs "${{ github.event.inputs.version }}"
 
       - run: pnpm build
       - run: pnpm sbom

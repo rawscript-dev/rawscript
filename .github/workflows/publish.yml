@@ -6,8 +6,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  attestations: write
   id-token: write
 
 jobs:
@@ -18,15 +16,33 @@ jobs:
       - uses: pnpm/action-setup@v2
         with:
           version: 9
+
+      # Required for npm auth: writes //registry.npmjs.org/:_authToken to .npmrc
+      # so NODE_AUTH_TOKEN is actually used. Without this step, publish gets 401.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
-      - name: Verify packed contents
+      - name: Verify build output exists
         run: |
-          pnpm pack --dry-run 2>&1 | head -20
-          pnpm pack --dry-run 2>&1 | grep -E 'rawscript\.js|rawscript-sw\.js|cli\.mjs' || exit 1
+          test -s packages/runtime/dist/rawscript.js
+          test -s packages/runtime/dist/rawscript-sw.js
+          test -s packages/cli/dist/cli.mjs
 
+      - name: Verify versions agree
+        run: node scripts/check-versions.mjs
+
+      - name: Show exactly what will be published
+        run: pnpm -r exec npm pack --dry-run
+
+      # -r is required: without it pnpm targets the private monorepo root and
+      # would try to publish "rawscript-monorepo" with the whole repo inside.
+      # --no-git-checks: release builds run on a detached tag checkout.
       - name: Publish to npm with provenance
-        run: pnpm publish --provenance --access public
+        run: pnpm -r publish --provenance --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

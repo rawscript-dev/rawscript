@@ -6,13 +6,14 @@
   "packageManager": "pnpm@9.0.0",
   "scripts": {
     "dev": "pnpm --filter rawscript build --watch",
-    "build": "pnpm --filter rawscript build",
+    "build": "pnpm -r build",
     "serve": "node scripts/serve.mjs",
     "test": "pnpm test:unit && pnpm test:e2e",
     "test:unit": "node --test \"tests/unit/*.test.ts\"",
     "test:e2e": "playwright test --project=chromium --project=firefox && playwright test --project=webkit --workers=1",
     "bench": "node benchmarks/run.mjs",
     "typecheck": "pnpm -r typecheck",
+    "check-versions": "node scripts/check-versions.mjs",
     "audit": "pnpm audit --prod --audit-level high",
     "sbom": "cyclonedx-npm --output-file SBOM.json --short-PURLs --ignore-npm-errors"
   },

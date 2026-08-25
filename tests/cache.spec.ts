@@ -1,9 +1,16 @@
 import { test, expect } from '@playwright/test'
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 // Playwright runs from the repo root.
 const repoRoot = process.cwd()
+
+// Read from the package the SW is built from instead of hardcoding a literal:
+// scripts/check-versions.mjs guarantees package.json and version.ts agree, so this
+// still asserts the SW reports the released version, and survives a version bump.
+const RUNTIME_VERSION: string = JSON.parse(
+  readFileSync(path.join(repoRoot, 'packages/runtime/package.json'), 'utf-8')
+).version
 
 const INDEX_HTML = (title: string): string => `<!DOCTYPE html>
 <html lang="en">
@@ -110,7 +117,7 @@ test.describe('service worker update protocol', () => {
     expect(swReady).not.toBeNull()
     expect((swReady as Record<string, unknown>).type).toBe('SW_READY')
     expect((swReady as Record<string, unknown>).protocolVersion).toBe(1)
-    expect((swReady as Record<string, unknown>).rawscriptVersion).toBe('0.2.0')
+    expect((swReady as Record<string, unknown>).rawscriptVersion).toBe(RUNTIME_VERSION)
   })
 
   test('the first load performs at most one controlled reload (no reload loop)', async ({
